@@ -1,4 +1,4 @@
-<a href="https://github.com/sponsors/luciertanner"><img src="assets/sponsor.svg" width="100%" alt="Sponsor me: Keep the work going. One person, no investors, no ads, every app free. $200 a month keeps it all going. Monthly or once: Any amount."></a>
+<a href="https://github.com/sponsors/luciertanner"><img src="assets/sponsor.svg" width="100%" alt="Sponsor me: Keep the work going. One person, no investors, no ads, every app free. $200 a month keeps it all going. Monthly tiers: $3, $10, $50, $100, $200."></a>
 
 <a href="https://crisptech.dev"><img src="assets/nothing-extra.svg" width="100%" alt="Crisp Tech. A contribution graph with all 366 squares filled; the ones that are not needed fall away and the 161 left shrink into a thin line that writes NOTHING EXTRA. Independent software for Windows."></a>
 
