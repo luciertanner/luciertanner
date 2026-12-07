@@ -1,12 +1,14 @@
-<a href="https://crisptech.dev"><img src="assets/nothing-extra.svg" width="100%" alt="Crisp Tech. A contribution graph with all 365 squares filled; the ones that are not needed fall away and the 161 left shrink into a thin line that writes NOTHING EXTRA. Independent software for Windows."></a>
+<a href="https://github.com/sponsors/luciertanner"><img src="assets/sponsor.svg" width="100%" alt="Sponsor me: Keep the work going. One person, no investors, no ads, every app free. $200 a month keeps it all going. Monthly or once: Any amount."></a>
 
-<p><sub><b>UPSTREAM</b> · <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aluciertanner+-user%3Aluciertanner+-user%3Acrisptech&amp;type=pullrequests">86 merged in 10 projects</a></sub></p>
+<a href="https://crisptech.dev"><img src="assets/nothing-extra.svg" width="100%" alt="Crisp Tech. A contribution graph with all 366 squares filled; the ones that are not needed fall away and the 161 left shrink into a thin line that writes NOTHING EXTRA. Independent software for Windows."></a>
+
+<p><sub><b>UPSTREAM</b> · <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Aluciertanner+-user%3Aluciertanner+-user%3Acrisptech&amp;type=pullrequests">90 merged in 10 projects</a></sub></p>
 
 <p><a href="https://github.com/erkamyaman/rust-anything/pulls?q=is%3Apr+is%3Amerged+author%3Aluciertanner"><img src="https://raw.githubusercontent.com/erkamyaman/rust-anything/contributors/puretechteam/badge.svg" alt="Rust Anything: Core contributor"></a></p>
 
 <p>
 <a href="https://github.com/erkamyaman/rust-anything/pulls?q=is%3Apr+is%3Amerged+author%3Aluciertanner"><img src="assets/upstream-erkamyaman-rust-anything.svg" width="49%" alt="rust-anything, upstream project erkamyaman/rust-anything. Bug fixes for its CLI, language scans and reports. 31 fixes, 8 test PRs and 3 docs changes. 42 merged."></a>
-<a href="https://github.com/erkamyaman/rea-games/pulls?q=is%3Apr+is%3Amerged+author%3Aluciertanner"><img src="assets/upstream-erkamyaman-rea-games.svg" width="49%" alt="rea-games, upstream project erkamyaman/rea-games. Five playable games and a Unity port of 2048. Bricks, Paddles, Snake, Cruel Mines and Rocks. 20 merged."></a>
+<a href="https://github.com/erkamyaman/rea-games/pulls?q=is%3Apr+is%3Amerged+author%3Aluciertanner"><img src="assets/upstream-erkamyaman-rea-games.svg" width="49%" alt="rea-games, upstream project erkamyaman/rea-games. Five playable games and a Unity port of 2048. Bricks, Paddles, Snake, Cruel Mines and Rocks. 24 merged."></a>
 <a href="https://github.com/erkamyaman/unslop-anything/pulls?q=is%3Apr+is%3Amerged+author%3Aluciertanner"><img src="assets/upstream-erkamyaman-unslop-anything.svg" width="49%" alt="unslop-anything, upstream project erkamyaman/unslop-anything. Eleven fixes to its AI-look detectors. Gradients, buttons, nav icons, cards and clickable divs. 11 merged."></a>
 <a href="https://github.com/erkamyaman/safe-anything/pulls?q=is%3Apr+is%3Amerged+author%3Aluciertanner"><img src="assets/upstream-erkamyaman-safe-anything.svg" width="49%" alt="safe-anything, upstream project erkamyaman/safe-anything. Detects Linear and Postman API keys. Plus fixes for sudo scripts, Apache TLS and big lockfiles. 4 merged."></a>
 <a href="https://github.com/mozilla/sccache/pulls?q=is%3Apr+is%3Amerged+author%3Aluciertanner"><img src="assets/upstream-mozilla-sccache.svg" width="49%" alt="sccache, upstream project mozilla/sccache. Caches clang builds that pass -fopenmp via -Xclang. Plus S3 permission docs and a sccache-dist flag fix. 3 merged."></a>
