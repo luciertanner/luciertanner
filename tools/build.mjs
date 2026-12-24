@@ -1,34 +1,50 @@
-// Writes README.md with today's count of changes merged into other people's projects.
+// Writes README.md and the profile picture from today's count of changes merged into other people's projects.
 // Run: node tools/build.mjs   (set GITHUB_TOKEN to avoid the anonymous rate limit)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { window95 } from './window.mjs';
 
 const root = new URL('../', import.meta.url);
 
-// Named in the sentence, in this order, when they have at least one merge. Every other project is in the total.
-export const NAMED = ['mozilla/sccache', 'tursodatabase/turso', 'ClickHouse/clickhouse-cpp', 'flatpak/xdg-desktop-portal', 'PrismJS/prism'];
+// Whose projects are shown first, in the picture and in the sentence. The rest follow, largest first.
+export const FIRST = ['erkamyaman'];
+// How many of the other projects the sentence names before it says "and N more".
+const NAMED_REST = 3;
 
 /** Merged pull requests that are not in the account's own repos or Crisp Tech's. */
 export const query = (user) => `is:pr is:merged author:${user} -user:${user} -user:crisptech`;
 
-const search = (q) => `https://github.com/search?q=${encodeURIComponent(q).replace(/%20/g, '+')}&type=pullrequests`;
-const merged = (repo, user) => `https://github.com/${repo}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${user}`).replace(/%20/g, '+')}`;
-
+const plus = (q) => encodeURIComponent(q).replace(/%20/g, '+');
+const search = (user) => `https://github.com/search?q=${plus(query(user))}&type=pullrequests`;
+const merged = (repo, user) => `https://github.com/${repo}/pulls?q=${plus(`is:pr is:merged author:${user}`)}`;
 const list = (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
 
-/** counts: { "owner/repo": merged pull requests } */
+/** counts: { "owner/repo": merged pull requests } -> rows in display order. */
+export function order(counts) {
+  const first = (r) => FIRST.includes(r.owner);
+  return Object.entries(counts)
+    .map(([repo, n]) => ({ repo, owner: repo.split('/')[0], name: repo.split('/')[1], n }))
+    .sort((a, b) => (first(b) - first(a)) || b.n - a.n || a.name.localeCompare(b.name));
+}
+
 export function render(user, counts) {
-  const total = Object.values(counts).reduce((a, b) => a + b, 0);
-  const projects = Object.keys(counts).length;
-  if (!total || !projects) throw new Error('no merged pull requests found, leaving the page as it is');
-  const named = NAMED.filter((r) => counts[r]).map((r) => `[${r.split('/')[1]}](${merged(r, user)})`);
-  const among = named.length ? `, among them ${list(named)}` : '';
-  return `<img src="assets/upstream.svg" width="100%" alt="A long grey line, and a second line in blue and green that runs beside it and then joins it.">
+  const rows = order(counts), total = rows.reduce((t, r) => t + r.n, 0);
+  if (!total) throw new Error('no merged pull requests found, leaving the page as it is');
+  const link = (r) => `[${r.name}](${merged(r.repo, user)})`;
+  const lead = rows.filter((r) => FIRST.includes(r.owner)), rest = rows.filter((r) => !FIRST.includes(r.owner));
+  const some = rest.slice(0, NAMED_REST).map(link), more = rest.length - some.length;
+  const others = more > 0 ? `${some.join(', ')} and ${more} more` : list(some);
+  // "Most" is only said while it is true.
+  const most = lead.reduce((t, r) => t + r.n, 0) > total / 2;
+  let where = '';
+  if (lead.length && most) where = `, most of them in ${list(lead.map(link))}${rest.length ? `; the rest are in ${others}` : ''}`;
+  else if (rows.length) where = `, among them ${list(rows.slice(0, 5).map(link))}`;
+  return `<picture><source media="(max-width: 600px)" srcset="assets/merging-narrow.svg"><img src="assets/merging.svg" width="100%" alt="A plain Windows 95 window. The sentence I fix other people's software is shown with a spelling mistake, a cursor fixes it, and a progress bar fills as the fix is merged: ${total} changes merged into ${rows.length} projects."></picture>
 
 I build [Crisp Tech](https://github.com/crisptech), independent software for Windows.
 
-The rest of the time I fix other people's software: [${total} changes merged into ${projects} projects](${search(query(user))})${among}.
+[${total} changes merged into ${rows.length} projects](${search(user)})${where}.
 
 [crisptech.dev](https://crisptech.dev) · [X](https://x.com/crisptechdev) · [Discord](https://discord.gg/dRMRGCG9Fk) · [Sponsor](https://github.com/sponsors/${user})
 `;
@@ -63,9 +79,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // The account name comes from GitHub Actions, or from the clone's own address, so it is not typed here.
   const user = process.env.GITHUB_REPOSITORY_OWNER
     ?? execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: root, encoding: 'utf8' }).match(/github\.com[:/]([^/]+)\//)[1];
-  const out = render(user, await count(user));
-  const file = new URL('README.md', root);
-  const changed = readFileSync(file, 'utf8') !== out;
-  if (changed) writeFileSync(file, out);
-  console.log(changed ? 'README.md updated' : 'README.md already current');
+  const counts = await count(user), rows = order(counts), total = rows.reduce((t, r) => t + r.n, 0);
+  // Everything is built before anything is written, so a failure leaves the page as it was.
+  const files = {
+    'README.md': render(user, counts),
+    'assets/merging.svg': window95(rows, total),
+    'assets/merging-narrow.svg': window95(rows, total, { narrow: true }),
+  };
+  for (const [name, text] of Object.entries(files)) {
+    const file = new URL(name, root);
+    const same = existsSync(file) && readFileSync(file, 'utf8').replace(/\r\n/g, '\n') === text;
+    if (!same) { mkdirSync(new URL('.', file), { recursive: true }); writeFileSync(file, text); }
+    console.log(`${name} ${same ? 'already current' : 'updated'}`);
+  }
 }
