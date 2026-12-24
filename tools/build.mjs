@@ -11,6 +11,8 @@ const root = new URL('../', import.meta.url);
 export const FIRST = ['erkamyaman'];
 // How many of the other projects the sentence names before it says "and N more".
 const NAMED_REST = 3;
+// Phones, and the widths where GitHub puts the page in a column of about 400 px beside the profile.
+const NARROW = '(max-width: 600px), (min-width: 768px) and (max-width: 1011px)';
 
 /** Merged pull requests that are not in the account's own repos or Crisp Tech's. */
 export const query = (user) => `is:pr is:merged author:${user} -user:${user} -user:crisptech`;
@@ -40,7 +42,7 @@ export function render(user, counts) {
   let where = '';
   if (lead.length && most) where = `, most of them in ${list(lead.map(link))}${rest.length ? `; the rest are in ${others}` : ''}`;
   else if (rows.length) where = `, among them ${list(rows.slice(0, 5).map(link))}`;
-  return `<picture><source media="(max-width: 600px)" srcset="assets/merging-narrow.svg"><img src="assets/merging.svg" width="100%" alt="A plain Windows 95 window. The sentence I fix other people's software is shown with a spelling mistake, a cursor fixes it, and a progress bar fills as the fix is merged: ${total} changes merged into ${rows.length} projects."></picture>
+  return `<picture><source media="${NARROW}" srcset="assets/merging-narrow.svg"><img src="assets/merging.svg" width="100%" alt="A plain Windows 95 window. The sentence I fix other people's software is shown with a spelling mistake, a cursor fixes it, and a progress bar fills as the fix is merged: ${total} changes merged into ${rows.length} projects."></picture>
 
 I build [Crisp Tech](https://github.com/crisptech), independent software for Windows.
 

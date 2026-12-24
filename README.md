@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 600px)" srcset="assets/merging-narrow.svg"><img src="assets/merging.svg" width="100%" alt="A plain Windows 95 window. The sentence I fix other people's software is shown with a spelling mistake, a cursor fixes it, and a progress bar fills as the fix is merged: 223 changes merged into 15 projects."></picture>
+<picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 1011px)" srcset="assets/merging-narrow.svg"><img src="assets/merging.svg" width="100%" alt="A plain Windows 95 window. The sentence I fix other people's software is shown with a spelling mistake, a cursor fixes it, and a progress bar fills as the fix is merged: 223 changes merged into 15 projects."></picture>
 
 I build [Crisp Tech](https://github.com/crisptech), independent software for Windows.
 

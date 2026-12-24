@@ -17,7 +17,7 @@
 @keyframes early{0%{opacity:1}19.741%{opacity:0}100%{opacity:0}}
 @keyframes mid{0%{opacity:0}19.741%{opacity:1}82.982%{opacity:0}100%{opacity:0}}
 @keyframes late{0%{opacity:0}82.982%{opacity:1}100%{opacity:1}}
-@keyframes fill{0%{transform:translateX(0)}19.741%{transform:translateX(0)}26.549%{transform:translateX(80px)}33.356%{transform:translateX(160px)}39.721%{transform:translateX(220px)}45.813%{transform:translateX(280px)}51.498%{transform:translateX(320px)}56.433%{transform:translateX(350px)}59.871%{transform:translateX(360px)}63.138%{transform:translateX(360px)}66.167%{transform:translateX(370px)}69.197%{transform:translateX(370px)}71.954%{transform:translateX(370px)}74.711%{transform:translateX(370px)}77.468%{transform:translateX(380px)}80.225%{transform:translateX(380px)}82.982%{transform:translateX(380px)}100%{transform:translateX(380px)}}
+@keyframes fill{0%{transform:translateX(0)}19.741%{transform:translateX(80px)}26.549%{transform:translateX(160px)}33.356%{transform:translateX(220px)}39.721%{transform:translateX(280px)}45.813%{transform:translateX(320px)}51.498%{transform:translateX(350px)}56.433%{transform:translateX(360px)}59.871%{transform:translateX(360px)}63.138%{transform:translateX(370px)}66.167%{transform:translateX(370px)}69.197%{transform:translateX(370px)}71.954%{transform:translateX(370px)}74.711%{transform:translateX(380px)}77.468%{transform:translateX(380px)}80.225%{transform:translateX(380px)}100%{transform:translateX(380px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs><clipPath id="in"><rect x="12" y="78" width="380" height="12"/></clipPath></defs>

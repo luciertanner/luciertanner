@@ -46,10 +46,10 @@ export function window95(rows, total, { narrow = false } = {}) {
 
   const CH = Math.floor(IN / 10), PITCH = IN / CH;
   const chunks = Array.from({ length: CH }, (_, i) => `<rect x="${+(13 + i * PITCH).toFixed(2)}" y="79" width="${+(PITCH - 2).toFixed(2)}" height="10" fill="#000080"/>`).join('');
-  let at = FIX, cum = 0, bar = `0%{transform:translateX(0)}${pc(FIX)}{transform:translateX(0)}`, status = '', slots = '';
+  let at = FIX, cum = 0, bar = '0%{transform:translateX(0)}', status = '', slots = '';
   rows.forEach((r, i) => {
     const end = +(at + seconds(r.n, max)).toFixed(2); cum += r.n;
-    bar += `${pc(end)}{transform:translateX(${+(Math.round(cum / total * CH) * PITCH).toFixed(2)}px)}`;
+    bar += `${pc(at)}{transform:translateX(${+(Math.round(cum / total * CH) * PITCH).toFixed(2)}px)}`;
     slots += `.s${i}{animation-name:s${i}}@keyframes s${i}{0%{opacity:0}${pc(at)}{opacity:1}${pc(end)}{opacity:0}100%{opacity:0}}`;
     status += `<text class="t slot s${i}" x="12" y="103">${esc(r.repo)}</text><text class="t slot s${i}" x="${WW - 12}" y="103" text-anchor="end">${cum} of ${total}</text>`;
     at = end;

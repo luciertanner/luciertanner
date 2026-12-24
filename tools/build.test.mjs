@@ -104,3 +104,19 @@ test('the phone picture is narrower and a name cannot break the markup', () => {
   assert.match(window95(rows, 2), /viewBox="0 0 440 118"/);
   assert.match(window95(rows, 2), />a\/b&amp;&lt;c<\/text>/);
 });
+
+test('phones and GitHub\'s narrow column both get the narrow picture', () => {
+  assert.match(render('someone', sample), /<source media="\(max-width: 600px\), \(min-width: 768px\) and \(max-width: 1011px\)" srcset="assets\/merging-narrow\.svg">/);
+});
+
+test('the bar and the number beside the project always agree', () => {
+  const rows = order(sample), svg = window95(rows, 52);
+  const steps = [...svg.match(/@keyframes fill\{(.*)\}\n/)[1].matchAll(/([\d.]+)%\{transform:translateX\(([\d.]+)(?:px)?\)/g)].map((m) => [m[1], +m[2] / 380]);
+  let cum = 0;
+  rows.forEach((r, i) => {
+    cum += r.n;
+    const from = svg.match(new RegExp(`@keyframes s${i}\\{0%\\{opacity:0\\}([\\d.]+)%`))[1];
+    const step = steps.find(([at]) => at === from);
+    assert.ok(step && Math.abs(step[1] - cum / 52) < 0.03, `${r.name}: bar ${step?.[1]} for ${cum} of 52`);
+  });
+});
