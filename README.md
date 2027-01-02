@@ -1,6 +1,6 @@
 <picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 1011px)" srcset="assets/merging-narrow.svg"><img src="assets/merging.svg" width="100%" alt="A plain Windows 95 window. The sentence I fix other people's software is shown with a spelling mistake, a cursor fixes it, and a progress bar fills as the fix is merged: 252 changes merged into 22 projects."></picture>
 
-**Core contributor to [rust-anything](https://github.com/erkamyaman/rust-anything/blob/HEAD/CONTRIBUTORS.md) (19,000+ stars) and [unslop-anything](https://github.com/erkamyaman/unslop-anything/blob/HEAD/CONTRIBUTORS.md) (5,600+ stars).**
+**Core contributor to [rust-anything](https://github.com/erkamyaman/rust-anything/blob/HEAD/CONTRIBUTORS.md) (19,100+ stars) and [unslop-anything](https://github.com/erkamyaman/unslop-anything/blob/HEAD/CONTRIBUTORS.md) (5,600+ stars).**
 
 <a href="https://github.com/erkamyaman/rust-anything/blob/HEAD/CONTRIBUTORS.md"><picture><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/erkamyaman/rust-anything/contributors/luciertanner/card-light.png"><img src="https://raw.githubusercontent.com/erkamyaman/rust-anything/contributors/luciertanner/card-dark.png" width="49%" alt="The card rust-anything made for luciertanner, marked Core Contributor"></picture></a> <a href="https://github.com/erkamyaman/unslop-anything/blob/HEAD/CONTRIBUTORS.md"><img src="https://raw.githubusercontent.com/erkamyaman/unslop-anything/HEAD/.github/contributor-cards/luciertanner.png" width="49%" alt="The card unslop-anything made for luciertanner, marked Core Contributor"></a>
 
@@ -10,9 +10,9 @@ I build [Crisp Tech](https://github.com/crisptech), independent software for Win
 
 **Newest releases**
 
-- [Tailleaf 0.9.0](https://github.com/crisptech/tailleaf/releases/tag/v0.9.0), 1 Jan
-- [Latheport 2.0.0](https://github.com/crisptech/Latheport/releases/tag/v2.0.0), 1 Jan
-- [Faraday 4.5.0](https://github.com/crisptech/project-faraday/releases/tag/v4.5.0), 1 Jan
+- [Crisp browser 0.30.0](https://github.com/crisptech/crisp-browser/releases/tag/v0.30.0), 2 Jan
+- [Tailleaf 0.11.0](https://github.com/crisptech/tailleaf/releases/tag/v0.11.0), 2 Jan
+- [Faraday 4.6.0](https://github.com/crisptech/project-faraday/releases/tag/v4.6.0), 2 Jan
 
 **Newest merged changes**
 
